@@ -1,0 +1,297 @@
+<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Tue Aug 26 2025 21:32:24 GMT+0000 (Coordinated Universal Time)  -->
+<html data-wf-page="6812b53dbc45f1315edb74e2" data-wf-site="6812b53dbc45f1315edb747e" lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>NZGR nz golf rankings Mapbox Test</title>
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta content="Webflow" name="generator">
+  <link href="css/normalize.css" rel="stylesheet" type="text/css">
+  <link href="css/webflow.css" rel="stylesheet" type="text/css">
+  <link href="css/mapbox-test-79f50b.webflow.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script>
+  <link href="images/favicon.ico" rel="shortcut icon" type="image/x-icon">
+  <link href="images/webclip.png" rel="apple-touch-icon"><!--  Mapbox Resources  -->
+  <script src="https://api.tiles.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.js"></script>
+  <link href="https://api.tiles.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.css" rel="stylesheet">
+  <style>
+/*style map popups*/
+.mapboxgl-popup-content {
+	pointer-events: auto;
+  border-radius: 4px;
+  box-shadow: none;
+  padding: 12px 16px;
+  color: #161616;
+  background-color: #fefae0;
+}
+/*popup bottom arrow color*/
+.mapboxgl-popup-anchor-bottom .mapboxgl-popup-tip {
+    border-top-color: #fefae0;
+}
+</style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div data-animation="over-right" data-collapse="all" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="navbar w-nav">
+      <div class="container is-nav"><img src="images/NZ-Golf_Rankings-logo-landscape-white.png" loading="lazy" width="162" sizes="162px" alt="" srcset="images/NZ-Golf_Rankings-logo-landscape-white-p-500.png 500w, images/NZ-Golf_Rankings-logo-landscape-white-p-800.png 800w, images/NZ-Golf_Rankings-logo-landscape-white-p-1080.png 1080w, images/NZ-Golf_Rankings-logo-landscape-white.png 1920w">
+        <a data-w-id="7852247b-cf1b-fcd6-b9fb-2c0e40dd835e" href="#" class="menu-wrap w-inline-block">
+          <div data-w-id="7852247b-cf1b-fcd6-b9fb-2c0e40dd835f" data-animation-type="lottie" data-src="documents/lottieflow-menu-nav-09-ffffff-easey-1.json" data-loop="0" data-direction="1" data-autoplay="1" data-is-ix2-target="0" data-renderer="svg" data-default-duration="2.5" data-duration="0"></div>
+          <div class="menu_text">Open Menu</div>
+        </a>
+      </div>
+    </div>
+    <section class="hero-heading-left">
+      <div class="container-2">
+        <div class="hero-wrapper">
+          <div class="hero-split">
+            <h1>Title copy goes here</h1>
+            <p class="margin-bottom-24px">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse tincidunt sagittis eros. Quisque quis euismod lorem. Etiam sodales ac felis id interdum.</p>
+            <a href="#" class="button-primary w-button">Get Started</a>
+          </div>
+          <div class="hero-split">
+            <div class="container is-map">
+              <div fs-cmsfilter-element="list" class="locations-map_wrapper is--show w-dyn-list">
+                <div id="location-list" role="list" class="locations-map_list w-dyn-items">
+                  <div role="listitem" class="locations-map_item is--show w-dyn-item">
+                    <div class="scroll-css w-embed">
+                      <style>
+.location-map_card-wrap {
+  overflow-y: scroll;
+  &::-webkit-scrollbar {
+    background-color: transparent;
+    width: 0px;
+  }
+}
+</style>
+                    </div>
+                    <div class="card-fade"></div>
+                    <div class="close-block">
+                      <div class="icon-embed-xxsmall w-embed"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--ph" width="100%" height="100%" preserveaspectratio="xMidYMid meet" viewbox="0 0 256 256">
+                          <path fill="currentColor" d="M160 214a5.8 5.8 0 0 1-4.2-1.8l-80-80a5.8 5.8 0 0 1 0-8.4l80-80a5.9 5.9 0 0 1 8.4 8.4L88.5 128l75.7 75.8A6 6 0 0 1 160 214Z"></path>
+                        </svg></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="w-dyn-empty">
+                  <div>No items found.</div>
+                </div>
+              </div>
+              <div id="map" class="mapbox-wrap"></div>
+              <div class="w-dyn-list">
+                <div role="list" class="w-dyn-items">
+                  <div role="listitem" class="w-dyn-item"></div>
+                </div>
+                <div class="w-dyn-empty">
+                  <div>No items found.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="section"></div>
+  </div>
+  <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=6812b53dbc45f1315edb747e" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+  <script src="js/webflow.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/gsap/3.13.0/gsap.min.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/gsap/3.13.0/SplitText.min.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/gsap/3.13.0/TextPlugin.min.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/gsap/3.13.0/CustomEase.min.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/gsap/3.13.0/CustomBounce.min.js" type="text/javascript"></script>
+  <script type="text/javascript">gsap.registerPlugin(SplitText,TextPlugin,CustomEase,CustomBounce);</script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const headings = document.querySelectorAll(".text-stagger");
+    headings.forEach(heading => {
+      // Default split type
+      let splitType = "chars";
+      // Adjust split type based on subclass
+      if (heading.classList.contains("ts-word")) {
+        splitType = "words";
+      } else if (heading.classList.contains("ts-lines")) {
+        splitType = "lines";
+      }
+      // Create SplitText
+      const split = new SplitText(heading, { type: splitType });
+      const targets = split[splitType]; // dynamically get split output (chars, words, lines)
+      // Animate
+      gsap.from(targets, {
+        duration: 0.5,
+        y: 100,
+        opacity: 0,
+        ease: "customBounce.out",
+        stagger: 0.05
+      });
+    });
+  });
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+  <script>
+//remove map wrapper
+$(".locations-map_wrapper").removeClass("is--show");
+//-----------MAPBOX SETUP CODE BELOW-----------
+// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+// !!! REPLACE ACCESS TOKEN WITH YOURS HERE !!!
+mapboxgl.accessToken = "pk.eyJ1IjoiY29ubm9yODc2OCIsImEiOiJjbWE0b3BzYzIwOWt6MnZvYmxjanB2ODUzIn0.YQF4YRWuI67uZJfZhzHVhA";
+// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+// create empty locations geojson object
+let mapLocations = {
+	type: "FeatureCollection",
+	features: [],
+};
+let selectedMapLocations = [];
+// Initialize map and load in #map wrapper
+let map = new mapboxgl.Map({
+	container: "map",
+style: "mapbox://styles/connor8768/cma4j9pli003l01sp240sbdnt",
+center: [, ], // Wellington
+zoom: 16.06,
+});
+// Adjust zoom of map for mobile and desktop
+let mq = window.matchMedia("(min-width: 480px)");
+if (mq.matches) {
+	map.setZoom(16.06); //set map zoom level for desktop size
+} else {
+	map.setZoom(16.06); //set map zoom level for mobile size
+}
+// Add zoom and rotation controls to the map.
+map.addControl(new mapboxgl.NavigationControl());
+// Get cms items
+let listLocations = document.getElementById("location-list").childNodes;
+// For each colleciton item, grab hidden fields and convert to geojson proerty
+function getGeoData() {
+	listLocations.forEach(function (location, i) {
+		console.log(location);
+		let locationLat = location.querySelector("#locationLatitude").value;
+		let locationLong = location.querySelector("#locationLongitude").value;
+		let locationInfo = location.querySelector(".locations-map_card").innerHTML;
+		let coordinates = [locationLong, locationLat];
+		let locationID = location.querySelector("#locationID").value;
+    //add array ID
+    let arrayID = (i + 1) - 1;
+		let geoData = {
+			type: "Feature",
+			geometry: {
+				type: "Point",
+				coordinates: coordinates,
+			},
+			properties: {
+				id: locationID,
+				description: locationInfo,
+        arrayID: arrayID,
+			},
+		};
+		if (mapLocations.features.includes(geoData) === false) {
+			mapLocations.features.push(geoData);
+		}
+	});
+	console.log(mapLocations);
+}
+// Invoke function
+getGeoData();
+// define mapping function to be invoked later
+function addMapPoints() {
+	/* Add the data to your map as a layer */
+	map.addLayer({
+		id: "locations",
+		type: "circle",
+		/* Add a GeoJSON source containing place coordinates and information. */
+		source: {
+			type: "geojson",
+			data: mapLocations,
+		},
+		paint: {
+			"circle-radius": 8,
+			"circle-stroke-width": 1,
+			"circle-color": "#FF9900",
+			"circle-opacity": 1,
+			"circle-stroke-color": "#405F3B",
+		},
+	});
+ // open a popup with the correct location 
+ function addPopup(e) {
+		// Copy coordinates array.
+		const coordinates = e.features[0].geometry.coordinates.slice();
+		const description = e.features[0].properties.description;
+		// Ensure that if the map is zoomed out such that multiple
+		// copies of the feature are visible, the popup appears
+		// over the copy being pointed to.
+		while (Math.abs(e.lngLat.lng - coordinates[0]) > 180) {
+			coordinates[0] += e.lngLat.lng > coordinates[0] ? 360 : -360;
+		}
+		new mapboxgl.Popup().setLngLat(coordinates).setHTML(description).addTo(map); 
+ }
+	// When a click event occurs on a feature in the places layer, open a popup at the
+	// location of the feature, with description HTML from its properties.
+	map.on("click", "locations", (e) => {
+  	//find ID of collection item in array
+    const ID = e.features[0].properties.arrayID;
+ 		//add popup 
+     addPopup(e);
+    //show webflow Collection module
+    $(".locations-map_wrapper").addClass("is--show");
+    //Check if an item is currently there
+    if ($(".locations-map_item.is--show").length) {
+    $(".locations-map_item").removeClass("is--show");
+  } 
+  	//find collection item by array ID and show it
+    $(".locations-map_item").eq(ID).addClass("is--show");
+	});
+	// Center the map on the coordinates of any clicked circle from the 'locations' layer.
+	map.on("click", "locations", (e) => {
+		map.flyTo({
+			center: e.features[0].geometry.coordinates,
+			speed: 0.5,
+			curve: 1,
+			easing(t) {
+				return t;
+			},
+		});
+	});
+// Change the cursor to a pointer when the mouse is over the 'locations' layer.
+	map.on("mouseenter", "locations", () => {
+		map.getCanvas().style.cursor = "pointer";
+	});
+	// Change it back to a pointer when it leaves.
+	map.on("mouseleave", "locations", () => {
+		map.getCanvas().style.cursor = "";
+	});
+}
+//When map is loaded initialize with data
+map.on("load", function (e) {
+	addMapPoints();
+});
+//close side nav with button
+$(".close-block").click(function(){
+	$(".locations-map_wrapper").removeClass("is--show");
+});
+//hover stuff
+//set hover popup
+const popup = new mapboxgl.Popup({
+closeButton: false,
+closeOnClick: false
+});
+map.on('mouseenter', 'locations', (e) => {
+// Change the cursor style as a UI indicator.
+map.getCanvas().style.cursor = 'pointer';
+    // Copy coordinates array.
+    const coordinates = e.features[0].geometry.coordinates.slice();
+    const description = e.features[0].properties.description;
+    // Ensure that if the map is zoomed out such that multiple
+    // copies of the feature are visible, the popup appears
+    // over the copy being pointed to.
+    while (Math.abs(e.lngLat.lng - coordinates[0]) > 180) {
+    coordinates[0] += e.lngLat.lng > coordinates[0] ? 360 : -360;
+    }
+    // Populate the popup and set its coordinates
+    // based on the feature found.
+    popup.setLngLat(coordinates).setHTML(description).addTo(map);
+});
+map.on('mouseleave', 'locations', () => {
+    map.getCanvas().style.cursor = '';
+    popup.remove();
+});
+</script>
+</body>
+</html>
